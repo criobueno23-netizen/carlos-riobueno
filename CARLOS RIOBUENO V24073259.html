@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Clínica Canarias C.A. - Los Palos Grandes, Caracas, Venezuela. Institución de salud de excelencia médica con portal de pacientes y área de proveedores." />
+    <meta name="theme-color" content="#0b2545" />
+    <title>Clínica Canarias C.A. | Caracas</title>
+    <style>
+        :root{
+            --bg: #f7f9fa;
+            --brand-900: #0b2545;
+            --brand-800: #134074;
+            --muted: #6c757d;
+            --surface: #ffffff;
+            --accent: #8da9c4;
+            --success-bg: #e0f2fe;
+            --success-text: #0369a1;
+            --shadow: rgba(0,0,0,0.08);
+        }
+
+        /* Reset */
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color:var(--bg);
+            color:#2c3e50;
+            line-height:1.6;
+            scroll-behavior:smooth;
+        }
+
+        /* Skip to content */
+        .skip-link{
+            position:absolute;
+            left:-999px;
+            top:auto;
+            width:1px;
+            height:1px;
+            overflow:hidden;
+        }
+        .skip-link:focus{
+            left:1rem;
+            top:1rem;
+            width:auto;
+            height:auto;
+            background:#fff;
+            padding:.5rem .75rem;
+            border-radius:4px;
+            z-index:3000;
+            box-shadow:0 2px 8px rgba(0,0,0,.15);
+        }
+
+        /* Topbar */
+        .topbar{
+            background-color:var(--brand-900);
+            color:#fff;
+            padding:.5rem 1rem;
+            font-size:.85rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:1rem;
+        }
+
+        /* Marquee (reemplazo accesible al elemento <marquee>) */
+        .marquee-container{
+            width:85%;
+            overflow:hidden;
+        }
+        .marquee{
+            display:block;
+            width:100%;
+            white-space:nowrap;
+            box-sizing:content-box;
+        }
+        .marquee-track{
+            display:inline-block;
+            animation:marquee 18s linear infinite;
+        }
+        .marquee-track span{margin-right:50px;display:inline-block}
+        @keyframes marquee{
+            0%{ transform: translateX(0%) }
+            100%{ transform: translateX(-50%) }
+        }
+
+        /* Respect prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track, .hero-slider { animation: none !important; }
+        }
+
+        .btn-portal-trigger{
+            background-color:var(--brand-800);
+            color:#fff;
+            border:none;
+            padding:.3rem .8rem;
+            border-radius:4px;
+            cursor:pointer;
+            font-weight:600;
+            transition:background .25s;
+        }
+        .btn-portal-trigger:hover{ background-color:var(--accent); color:var(--brand-900) }
+
+        header{
+            background:var(--surface);
+            box-shadow:0 2px 8px var(--shadow);
+            position:sticky; top:0; z-index:1000;
+            display:flex; justify-content:space-between; align-items:center;
+            padding:1rem 2rem; flex-wrap:wrap;
+        }
+
+        .logo-area h1{ color:var(--brand-900); font-size:1.7rem; font-weight:700; letter-spacing:-.5px }
+        .logo-area span{ font-size:.75rem; color:var(--muted); display:block; text-transform:uppercase; letter-spacing:1px }
+
+        nav{ display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+        nav a{ color:var(--brand-800); text-decoration:none; font-weight:600; font-size:.88rem; transition:color .3s }
+        nav a:hover{ color:var(--accent) }
+        nav a[role="button"]{ cursor:pointer }
+
+        /* Hero */
+        .hero-section{
+            background-color:var(--brand-900);
+            color:#fff;
+            padding:6rem 2rem;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .hero-slider{
+            position:absolute; top:0; left:0; width:100%; height:100%; z-index:1;
+            opacity:.45; background-size:cover; background-position:center;
+            animation: slideShow 20s infinite ease-in-out;
+            will-change:transform;
+        }
+        @keyframes slideShow{
+            0% { background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600'); transform:scale(1) }
+            25% { background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600'); transform:scale(1.05) }
+            50% { background-image: url('https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=1600'); transform:scale(1) }
+            75% { background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600'); transform:scale(1.05) }
+            100% { background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600'); transform:scale(1) }
+        }
+        .hero-overlay{ position:absolute; inset:0; background:linear-gradient(rgba(11,37,69,.8), rgba(19,64,116,.75)); z-index:2 }
+        .hero-content{ position:relative; z-index:3 }
+        .hero-section h2{ font-size:3rem; margin-bottom:1rem; font-weight:700 }
+        .hero-section p{ font-size:1.2rem; max-width:750px; margin:0 auto 2.5rem auto; font-weight:300; color:#e0e6ed }
+
+        /* General containers */
+        .section-container{ padding:4rem 2rem; max-width:1200px; margin:0 auto }
+        .section-header{ text-align:center; margin-bottom:3rem }
+        .section-header h3{ color:var(--brand-900); font-size:2.2rem; margin-bottom:.5rem }
+        .section-header p{ color:var(--muted) }
+
+        /* Cards grid */
+        .grid-3{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:2rem }
+        .card-item{ background:var(--surface); border-radius:6px; padding:2.5rem 2rem; box-shadow:0 4px 12px rgba(0,0,0,.04); border-top:4px solid var(--brand-800); display:flex; flex-direction:column; justify-content:space-between; transition:transform .3s ease }
+        .card-item:hover{ transform:translateY(-5px) }
+        .card-item h4{ color:var(--brand-900); font-size:1.4rem; margin-bottom:1rem }
+        .card-item p{ color:#555; font-size:.95rem; margin-bottom:1.5rem }
+
+        details.service-details{ margin-top:1rem; border-top:1px dashed #cbd5e1; padding-top:1rem; }
+        details.service-details summary{ font-size:.95rem; font-weight:600; color:var(--brand-800); cursor:pointer; display:flex; justify-content:space-between; align-items:center; list-style:none }
+        details.service-details summary::-webkit-details-marker{ display:none }
+        details.service-details summary::after{ content:'+'; font-size:1.2rem }
+        details.service-details[open] summary::after{ content:'-' }
+        .service-content{ margin-top:.8rem; font-size:.9rem; color:#475569 }
+        .service-content ul{ list-style:disc; margin-left:1.2rem; margin-top:.5rem }
+        .service-content li{ margin-bottom:.4rem }
+
+        /* Didactic */
+        .didactic-section{ background-color:#f1f5f9; padding:4rem 2rem }
+        .didactic-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:2rem; max-width:1200px; margin:0 auto }
+        .didactic-card{ background:var(--surface); border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.05); border:1px solid #e2e8f0 }
+        .didactic-card img{ width:100%; height:220px; object-fit:cover; border-bottom:3px solid var(--brand-800) }
+        .didactic-card-body{ padding:2rem }
+        .badge-price{ display:inline-block; background:var(--success-bg); color:var(--success-text); padding:.4rem .8rem; border-radius:20px; font-weight:700; font-size:.9rem; margin-top:.5rem }
+
+        /* Specialties */
+        .specialties-section{ background:var(--surface); padding:4rem 2rem }
+        .specialty-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:1.5rem; max-width:1200px; margin:0 auto }
+        .specialty-card{ background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; overflow:hidden }
+        details{ list-style:none }
+        details summary{ padding:1.5rem; background:var(--surface); cursor:pointer; font-size:1.2rem; font-weight:bold; color:var(--brand-900); display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid transparent; transition:background .2s }
+        details[open] summary{ border-bottom:1px solid #e2e8f0; background:#f1f5f9 }
+        details summary::after{ content:'+'; font-size:1.5rem; color:var(--brand-800) }
+        details[open] summary::after{ content:'-' }
+        .specialty-body{ padding:1.5rem; background:var(--surface) }
+        .specialty-body ul{ list-style-type:none }
+        .specialty-body li{ margin-bottom:.8rem; padding-bottom:.8rem; border-bottom:1px solid #f1f5f9; color:#475569 }
+
+        /* Finance */
+        .finance-section{ background:#eef2f6; padding:4rem 2rem }
+        .finance-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:2rem; max-width:1200px; margin:0 auto }
+        .finance-box{ background:var(--surface); padding:2.5rem; border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,.04) }
+        .finance-box h4{ color:var(--brand-900); font-size:1.4rem; margin-bottom:1rem; border-bottom:2px solid var(--accent); padding-bottom:.5rem }
+        .finance-box ul{ list-style:disc; margin-left:1.2rem; color:#475569 }
+        .finance-box li{ margin-bottom:.6rem }
+
+        /* Modal */
+        .modal-overlay{
+            display:none;
+            position:fixed; inset:0; background-color: rgba(11,37,69,0.8);
+            z-index:2000; justify-content:center; align-items:center; padding:1rem;
+        }
+        .modal-container{
+            background:var(--surface); width:100%; max-width:550px; border-radius:8px; padding:2.5rem;
+            box-shadow:0 10px 25px rgba(0,0,0,.2); position:relative; animation:fadeInModal .3s ease;
+        }
+        @keyframes fadeInModal{ from{opacity:0; transform:translateY(-20px)} to{opacity:1; transform:translateY(0)} }
+        .modal-close{ position:absolute; top:15px; right:20px; font-size:1.5rem; font-weight:bold; color:#6c757d; cursor:pointer; background:none; border:none }
+        .modal-close:hover{ color:var(--brand-900) }
+        .modal-header h3{ color:var(--brand-900); font-size:1.5rem; margin-bottom:.5rem }
+        .modal-header p{ color:var(--muted); font-size:.9rem; margin-bottom:1.5rem }
+
+        .form-group{ margin-bottom:1.2rem }
+        .form-group label{ display:block; font-weight:600; color:var(--brand-900); margin-bottom:.4rem; font-size:.9rem }
+        .form-group input, .form-group select, .form-group textarea{
+            width:100%; padding:.75rem; border:1px solid #cbd5e1; border-radius:4px; font-size:.95rem; color:#2c3e50; background-color:#f8fafc;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus{ outline:none; border-color:var(--brand-800); background-color:#fff }
+
+        .btn-submit-modal{ background-color:var(--brand-800); color:#fff; border:none; width:100%; padding:.8rem; border-radius:4px; font-size:1rem; font-weight:600; cursor:pointer; transition:background .3s; margin-top:1rem }
+        .btn-submit-modal:hover{ background-color:var(--brand-900) }
+
+        /* Internal views */
+        .internal-view{ display:none; padding:4rem 2rem; max-width:1000px; margin:2rem auto; background:var(--surface); border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,.05) }
+        .internal-view h3{ color:var(--brand-900); font-size:2rem; margin-bottom:1rem; border-bottom:2px solid var(--brand-800); padding-bottom:.5rem }
+        .btn-back-home{ display:inline-block; margin-top:1.5rem; background-color:var(--brand-800); color:#fff; padding:.6rem 1.2rem; border-radius:4px; text-decoration:none; font-weight:600; cursor:pointer }
+        .btn-back-home:hover{ background-color:var(--brand-900) }
+
+        footer{ background-color:#07192f; color:#fff; text-align:center; padding:3rem 2rem }
+        footer p{ color:#94a3b8; font-size:.9rem; margin-bottom:.5rem }
+        .footer-contact{ margin-top:1.5rem; font-size:.95rem; color:#e0e6ed }
+        .footer-links-container{ display:flex; justify-content:center; gap:2.5rem; flex-wrap:wrap; margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,.15) }
+        .footer-links-group h5{ color:#fff; font-size:.95rem; margin-bottom:.5rem }
+        .footer-links-group ul{ list-style:none }
+        .footer-links-group li{ margin-bottom:.3rem }
+        .footer-links-group a{ color:var(--accent); text-decoration:none; font-size:.85rem }
+        .footer-links-group a:hover{ text-decoration:underline; color:#fff }
+        .btn-back-top{ display:inline-block; margin-top:1.5rem; background-color:var(--brand-800); color:#fff; padding:.4rem 1rem; border-radius:4px; text-decoration:none; font-size:.85rem; font-weight:600; cursor:pointer }
+        .btn-back-top:hover{ background-color:var(--accent); color:var(--brand-900) }
+
+        /* small screens adjustments */
+        @media (max-width:720px){
+            header{ padding:1rem }
+            .marquee-container{ width:65% }
+            .hero-section{ padding:4rem 1rem }
+            .hero-section h2{ font-size:2rem }
+            .hero-section p{ font-size:1rem }
+        }
+    </style>
+</head>
+<body id="inicio">
+    <a class="skip-link" href="#main-site-content">Saltar al contenido</a>
+
+    <!-- Barra Superior con "marquee" accesible -->
+    <div class="topbar" role="region" aria-label="Información de contacto rápida">
+        <div class="marquee-container" aria-hidden="false">
+            <div class="marquee" aria-live="polite" aria-atomic="true">
+                <div class="marquee-track" aria-hidden="true">
+                    <span>📍 Los Palos Grandes, Caracas</span>
+                    <span>💬 WhatsApp Citas: +58 (412) 555-8899</span>
+                    <span>🚨 Emergencias 24/7</span>
+                    <!-- Repetimos para loop suave -->
+                    <span>📍 Los Palos Grandes, Caracas</span>
+                    <span>💬 WhatsApp Citas: +58 (412) 555-8899</span>
+                    <span>🚨 Emergencias 24/7</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <button type="button" id="openPortalBtn" class="btn-portal-trigger" onclick="openPortalModal()">Portal del Paciente</button>
+        </div>
+    </div>
+
+    <!-- Cabecera de Navegación -->
+    <header>
+        <div class="logo-area">
+            <h1>Clínica Canarias C.A.</h1>
+            <span>Excelencia Médica, Docencia e Investigación</span>
+        </div>
+        <nav aria-label="Navegación principal">
+            <a href="#inicio" onclick="showMainSite(); return false;">Inicio</a>
+            <a href="#servicios" onclick="showMainSite(); return false;">Servicios y Prepagados</a>
+            <a href="#didactico" onclick="showMainSite(); return false;">Área Didáctica &amp; RX</a>
+            <a href="#especialidades" onclick="showMainSite(); return false;">Especialidades y Médicos</a>
+            <a href="#pagos" onclick="showMainSite(); return false;">Seguros y Pagos</a>
+            <a href="#" role="button" onclick="switchView('vista-nosotros'); return false;">Nuestra Institución</a>
+            <a href="#" role="button" onclick="switchView('vista-credito-banco'); return false;" style="color: #0284c7; font-weight:700;">💳 Crédito para Intervención</a>
+            <a href="#" role="button" onclick="switchView('vista-proveedores'); return false;" style="color:#f59e0b; font-weight:700;">Área de Proveedores</a>
+            <a href="#contacto" onclick="showMainSite(); return false;">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DEL SITIO -->
+    <main id="main-site-content" tabindex="-1">
+        <!-- Pantalla Principal / Hero -->
+        <section class="hero-section" aria-labelledby="hero-title" role="region">
+            <div class="hero-slider" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <h2 id="hero-title">Comprometidos con la Salud y la Vida</h2>
+                <p>Institución médica de referencia en Los Palos Grandes, Caracas, dotada con tecnología de punta y un talento humano altamente especializado.</p>
+            </div>
+        </section>
+
+        <!-- Servicios y Programas Prepagados -->
+        <section id="servicios" class="section-container" aria-labelledby="servicios-title">
+            <div class="section-header">
+                <h3 id="servicios-title">Servicios Médicos y Planes de Salud</h3>
+                <p>Soluciones integrales de atención médica diseñadas para su resguardo y bienestar familiar. Haga clic en "Ver más información" para desplegar los detalles.</p>
+            </div>
+
+            <div class="grid-3">
+                <article class="card-item" aria-labelledby="ambulatorio-title">
+                    <div>
+                        <h4 id="ambulatorio-title">Atención Ambulatoria y Diagnóstico</h4>
+                        <p>Laboratorio clínico de alta precisión, imágenes diagnósticas avanzadas y unidades de tratamiento ambulatorio con estándares internacionales.</p>
+                    </div>
+                    <details class="service-details">
+                        <summary>Ver más información</summary>
+                        <div class="service-content">
+                            <p><strong>Incluye exámenes y áreas de soporte:</strong></p>
+                            <ul>
+                                <li>Laboratorio de química sanguínea y hematología completa.</li>
+                                <li>Rayos X digitales, eco Doppler y resonancia magnética.</li>
+                                <li>Terapia respiratoria y toma de muestras a domicilio.</li>
+                                <li>Resultados en línea mediante el Portal del Paciente.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="card-item" aria-labelledby="prepagados-title">
+                    <div>
+                        <h4 id="prepagados-title">Planes de Salud Prepagados</h4>
+                        <p>Programas de protección médica individual, familiar y corporativa con acceso preferencial a nuestra red de especialistas y hospitalización.</p>
+                    </div>
+                    <details class="service-details">
+                        <summary>Ver más información</summary>
+                        <div class="service-content">
+                            <p><strong>Beneficios de nuestros planes:</strong></p>
+                            <ul>
+                                <li>Cobertura integral en hospitalización y cirugía planificada.</li>
+                                <li>Descuentos preferenciales en consultas con especialistas de la clínica.</li>
+                                <li>Atención preventiva y chequeos médicos anuales incluidos.</li>
+                                <li>Planes adaptados a pymes, personas naturales y grupos familiares.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="card-item" aria-labelledby="emergencias-title">
+                    <div>
+                        <h4 id="emergencias-title">Emergencias 24 Horas</h4>
+                        <p>Unidad de trauma y emergencias mayores y menores con personal médico de guardia permanente y soporte vital avanzado.</p>
+                    </div>
+                    <details class="service-details">
+                        <summary>Ver más información</summary>
+                        <div class="service-content">
+                            <p><strong>Recursos de nuestra unidad de emergencia:</strong></p>
+                            <ul>
+                                <li>Triaje inmediato y clasificación de pacientes por gravedad.</li>
+                                <li>Área de observación y trauma-shock completamente equipada.</li>
+                                <li>Ambulancias de traslado asistido interhospitalario.</li>
+                                <li>Especialistas de guardia en cirugía, pediatría y medicina interna.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bloques Didácticos (Visualización RX y Precios Especiales) -->
+        <section id="didactico" class="didactic-section" aria-labelledby="didactico-title">
+            <div class="section-container" style="padding-top:0; padding-bottom:0;">
+                <div class="section-header">
+                    <h3 id="didactico-title">Tecnología Educativa e Innovación Diagnóstica</h3>
+                    <p>Explora nuestras herramientas de visualización radiológica digital y consulta los programas especiales de salud diseñados para la comunidad.</p>
+                </div>
+
+                <div class="didactic-grid">
+                    <div class="didactic-card" role="article" aria-labelledby="rx-title">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800" alt="Visualización de Imagen RX Digital" loading="lazy" />
+                        <div class="didactic-card-body">
+                            <h4 id="rx-title">Visualización de Imágenes RX Digitales</h4>
+                            <p>Plataforma interactiva que permite al cuerpo médico y al paciente examinar radiografías digitales con alta definición y contraste optimizado.</p>
+                            <span class="badge-price">Tecnología PACS Integrada</span>
+                        </div>
+                    </div>
+
+                    <div class="didactic-card" role="article" aria-labelledby="campanas-title">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800" alt="Campañas de Salud y Precios Especiales" loading="lazy" />
+                        <div class="didactic-card-body">
+                            <h4 id="campanas-title">Jornadas Preventivas y Precios Especiales</h4>
+                            <p>Accede a paquetes de despistaje cardiovascular, perfiles de laboratorio preventivos y consultas de control general con tarifas preferenciales.</p>
+                            <span class="badge-price">Descuentos de hasta 35%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Especialidades y Listado de Médicos -->
+        <section id="especialidades" class="specialties-section" aria-labelledby="especialidades-title">
+            <div class="section-container" style="padding:0 auto; max-width:1200px;">
+                <div class="section-header">
+                    <h3 id="especialidades-title">Especialidades Médicas</h3>
+                    <p>Haga clic en cualquier especialidad para visualizar la información detallada y el cuerpo médico especialista disponible.</p>
+                </div>
+
+                <div class="specialty-grid">
+                    <div class="specialty-card">
+                        <details>
+                            <summary>Psiquiatría</summary>
+                            <div class="specialty-body">
+                                <ul>
+                                    <li><strong>Dr. Alberto Ruiz</strong><br><small>Trastornos del ánimo y adultos.</small></li>
+                                    <li><strong>Dra. Elena Martí</strong><br><small>Psiquiatría clínica.</small></li>
+                                    <li><strong>Dr. Samuel Morales</strong><br><small>Neuropsiquiatría.</small></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="specialty-card">
+                        <details>
+                            <summary>Traumatología y Ortopedia</summary>
+                            <div class="specialty-body">
+                                <ul>
+                                    <li><strong>Dr. Carlos Mendoza</strong><br><small>Cirugía artroscópica y rodilla.</small></li>
+                                    <li><strong>Dr. Jorge Salazar</strong><br><small>Medicina deportiva y columna.</small></li>
+                                    <li><strong>Dra. Vanessa Paredes</strong><br><small>Ortopedia infantil.</small></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="specialty-card">
+                        <details>
+                            <summary>Medicina Interna</summary>
+                            <div class="specialty-body">
+                                <ul>
+                                    <li><strong>Dra. María Fernanda López</strong><br><small>Diagnóstico integral.</small></li>
+                                    <li><strong>Dr. Ricardo Soto</strong><br><small>Enfermedades crónicas.</small></li>
+                                    <li><strong>Dr. Gabriel Antúnez</strong><br><small>Infectología y medicina general.</small></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="specialty-card">
+                        <details>
+                            <summary>Psicología</summary>
+                            <div class="specialty-body">
+                                <ul>
+                                    <li><strong>Lic. Ana Isabel Castillo</strong><br><small>Terapia cognitivo-conductual.</small></li>
+                                    <li><strong>Lic. Roberto Farías</strong><br><small>Orientación familiar.</small></li>
+                                    <li><strong>Lic. Patricia Delgado</strong><br><small>Psicología clínica.</small></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seguros Afiliados y Métodos de Pago -->
+        <section id="pagos" class="finance-section" aria-labelledby="pagos-title">
+            <div class="finance-grid">
+                <div class="finance-box" role="region" aria-labelledby="seguros-title">
+                    <h4 id="seguros-title">Seguros Nacionales e Internacionales</h4>
+                    <p>Trabajamos con las principales empresas aseguradoras nacionales y redes de cobertura internacional para facilitar sus trámites:</p>
+                    <ul>
+                        <li>Seguros Caracas</li>
+                        <li>Mapfre Venezuela</li>
+                        <li>Banesco Seguros</li>
+                        <li>Mercantil Seguros</li>
+                        <li>Bupa Global (Internacional)</li>
+                        <li>Blue Cross Blue Shield (Internacional)</li>
+                    </ul>
+                </div>
+
+                <div class="finance-box" role="region" aria-labelledby="pagos-metodos-title">
+                    <h4 id="pagos-metodos-title">Métodos de Pago Disponibles</h4>
+                    <p>Disponemos de pasarelas de pago seguras y taquillas presenciales habilitadas con múltiples alternativas para su comodidad:</p>
+                    <ul>
+                        <li><strong>Tarjetas de Débito y Crédito</strong> nacionales e internacionales.</li>
+                        <li><strong>Pago Móvil</strong> interbancario instantáneo.</li>
+                        <li><strong>Divisas en efectivo</strong> (Dólares y Euros).</li>
+                        <li><strong>Zelle</strong> y transferencias bancarias internacionales.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- VISTAS INTERNAS UNIFICADAS -->
+    <div id="vista-nosotros" class="internal-view" tabindex="-1" aria-hidden="true">
+        <h3>Nuestra Institución</h3>
+        <p>Fundada con el firme propósito de elevar los estándares de la salud privada en Venezuela, <strong>Clínica Canarias C.A.</strong> se ha consolidado como un centro médico de referencia ubicado en la urbanización Los Palos Grandes, Caracas.</p>
+        <p>Nuestras instalaciones combinan tecnología médica de última generación con un calificado equipo multidisciplinario enfocado en la excelencia clínica, la docencia universitaria y la investigación científica continua.</p>
+        <a class="btn-back-home" href="#" onclick="showMainSite(); return false;">⬅ Volver a la Página Principal</a>
+    </div>
+
+    <div id="vista-credito-banco" class="internal-view" tabindex="-1" aria-hidden="true">
+        <h3>Solicitud de Financiamiento Bancario para Intervención Quirúrgica</h3>
+        <p>Facilitamos el proceso de gestión de créditos especiales y financiamientos de salud con la banca aliada para cubrir presupuestos de hospitalización, cirugía y tratamientos ambulatorios.</p>
+
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:2rem; border-radius:6px; margin-top:1.5rem;">
+            <h4 style="color:var(--brand-900); margin-bottom:1rem; font-size:1.2rem;">Formulario de Solicitud de Crédito Médico</h4>
+            <form id="creditoBancoForm" onsubmit="submitCreditoRequest(event)" novalidate>
+                <div class="form-group">
+                    <label for="nombreSolicitante">Nombre y Apellido del Paciente / Titular:</label>
+                    <input type="text" id="nombreSolicitante" name="nombreSolicitante" placeholder="Ej. Carlos Riobueno" required />
+                </div>
+                <div class="form-group">
+                    <label for="cedulaSolicitante">Cédula de Identidad:</label>
+                    <input type="text" id="cedulaSolicitante" name="cedulaSolicitante" placeholder="Ej. V-26123456" required />
+                </div>
+                <div class="form-group">
+                    <label for="bancoSeleccionado">Banco Aliado para el Financiamiento:</label>
+                    <select id="bancoSeleccionado" name="bancoSeleccionado" required>
+                        <option value="">Seleccione la entidad bancaria</option>
+                        <option value="Banco Banesco (CrediCredito / Salud)">Banco Banesco (Línea de Crédito Salud)</option>
+                        <option value="Banco Mercantil (CrediSalud)">Banco Mercantil (CrediSalud)</option>
+                        <option value="Banco Provincial (Financiamiento Médico)">Banco BBVA Provincial (Financiamiento Médico)</option>
+                        <option value="Banco Nacional de Crédito BNC">Banco Nacional de Crédito (BNC)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tipoIntervencion">Tipo de Intervención o Tratamiento Requerido:</label>
+                    <input type="text" id="tipoIntervencion" name="tipoIntervencion" placeholder="Ej. Cirugía Traumatológica / Artroscopia" required />
+                </div>
+                <div class="form-group">
+                    <label for="montoEstimado">Monto Aproximado del Presupuesto (USD):</label>
+                    <input type="text" id="montoEstimado" name="montoEstimado" placeholder="Ej. $1,500" required />
+                </div>
+                <div class="form-group">
+                    <label for="telefonoBanco">Teléfono de Contacto:</label>
+                    <input type="tel" id="telefonoBanco" name="telefonoBanco" placeholder="Ej. 0412-5559876" required />
+                </div>
+                <div class="form-group">
+                    <label for="correoBanco">Correo Electrónico:</label>
+                    <input type="email" id="correoBanco" name="correoBanco" placeholder="Ej. correo@ejemplo.com" required />
+                </div>
+                <button type="submit" class="btn-submit-modal">Enviar Solicitud a la Unidad de Créditos Médicos</button>
+            </form>
+        </div>
+
+        <a class="btn-back-home" href="#" onclick="showMainSite(); return false;">⬅ Volver a la Página Principal</a>
+    </div>
+
+    <div id="vista-proveedores" class="internal-view" tabindex="-1" aria-hidden="true">
+        <h3>Área de Proveedores - Solicitud de Retenciones (IVA e ISLR)</h3>
+        <p>Bienvenido al portal exclusivo para proveedores de <strong>Clínica Canarias C.A.</strong> A través de este módulo digital, puede gestionar de forma automatizada sus comprobantes y solicitudes de retención de Impuesto al Valor Agregado (IVA) e Impuesto Sobre la Renta (ISLR) bajo la normativa fiscal venezolana.</p>
+
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:2rem; border-radius:6px; margin-top:1.5rem;">
+            <h4 style="color:var(--brand-900); margin-bottom:1rem; font-size:1.2rem;">Formulario de Solicitud de Comprobantes</h4>
+            <form id="proveedorForm" onsubmit="submitProveedorRequest(event)" novalidate>
+                <div class="form-group">
+                    <label for="rifEmpresa">RIF de la Empresa Proveedora:</label>
+                    <input type="text" id="rifEmpresa" name="rifEmpresa" placeholder="Ej. J-12345678-9" required />
+                </div>
+                <div class="form-group">
+                    <label for="razonSocial">Razón Social:</label>
+                    <input type="text" id="razonSocial" name="razonSocial" placeholder="Ej. Sumimedical C.A." required />
+                </div>
+                <div class="form-group">
+                    <label for="tipoRetencion">Tipo de Solicitud Fiscal:</label>
+                    <select id="tipoRetencion" name="tipoRetencion" required>
+                        <option value="">Seleccione el comprobante requerido</option>
+                        <option value="Comprobante de Retencion de IVA">Comprobante de Retención de IVA (Quincenal)</option>
+                        <option value="Comprobante de Retencion de ISLR">Comprobante de Retención de ISLR (Mensual)</option>
+                        <option value="Ambos Comprobantes (IVA e ISLR)">Ambos Comprobantes (IVA e ISLR)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="periodoFiscal">Período Fiscal (Mes / Año):</label>
+                    <input type="text" id="periodoFiscal" name="periodoFiscal" placeholder="Ej. Mayo 2026" required />
+                </div>
+                <div class="form-group">
+                    <label for="correoProveedor">Correo Electrónico de Contacto:</label>
+                    <input type="email" id="correoProveedor" name="correoProveedor" placeholder="Ej. administracion@proveedor.com" required />
+                </div>
+                <button type="submit" class="btn-submit-modal" style="background-color:var(--brand-900)">Enviar Solicitud al Dpto. de Administración</button>
+            </form>
+        </div>
+
+        <a class="btn-back-home" href="#" onclick="showMainSite(); return false;">⬅ Volver a la Página Principal</a>
+    </div>
+
+    <div id="vista-terminos" class="internal-view" tabindex="-1" aria-hidden="true">
+        <h3>Términos y Condiciones de Uso</h3>
+        <p>Bienvenido al portal web de Clínica Canarias C.A. El acceso y uso de este sitio web y sus servicios asociados están sujetos a las normativas legales y éticas vigentes para centros de salud privados.</p>
+        <a class="btn-back-home" href="#" onclick="showMainSite(); return false;">⬅ Volver a la Página Principal</a>
+    </div>
+
+    <div id="vista-directorio" class="internal-view" tabindex="-1" aria-hidden="true">
+        <h3>Directorio Médico Institucional (Versión Digital)</h3>
+        <p>Aquí puede consultar la lista completa y actualizada del cuerpo médico acreditado en Clínica Canarias C.A.</p>
+        <p style="margin-top:1.5rem;">
+            <a href="#" onclick="alert('Descargando Directorio_Medico_ClinicaCanarias.pdf exitosamente...'); return false;" style="background-color:var(--brand-900); color:white; padding:.7rem 1.5rem; text-decoration:none; border-radius:4px; font-weight:bold;">📥 Descargar Directorio Médico (PDF)</a>
+        </p>
+        <a class="btn-back-home" href="#" onclick="showMainSite(); return false;">⬅ Volver a la Página Principal</a>
+    </div>
+
+    <!-- Modal del Portal del Paciente -->
+    <div id="portalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="portal-title" aria-describedby="portal-desc">
+        <div class="modal-container" role="document">
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar ventana" onclick="closePortalModal()">&times;</button>
+            <div class="modal-header">
+                <h3 id="portal-title">Portal del Paciente - Requerimiento de Servicios</h3>
+                <p id="portal-desc">Complete el formulario con sus datos personales y el tipo de solicitud que desea realizar.</p>
+            </div>
+            <form id="patientRequestForm" onsubmit="submitPatientRequest(event)">
+                <div class="form-group">
+                    <label for="nombreCompleto">Nombre Completo:</label>
+                    <input type="text" id="nombreCompleto" name="nombreCompleto" placeholder="Ej. María Pérez" required />
+                </div>
+                <div class="form-group">
+                    <label for="cedulaIdentidad">Cédula de Identidad:</label>
+                    <input type="text" id="cedulaIdentidad" name="cedulaIdentidad" placeholder="Ej. V-12345678" required />
+                </div>
+                <div class="form-group">
+                    <label for="telefonoContacto">Teléfono:</label>
+                    <input type="tel" id="telefonoContacto" name="telefonoContacto" placeholder="Ej. 0412-5551234" required />
+                </div>
+                <div class="form-group">
+                    <label for="tipoRequerimiento">Tipo de Requerimiento:</label>
+                    <select id="tipoRequerimiento" name="tipoRequerimiento" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="Cita Medica Especializada">Cita Médica Especializada</option>
+                        <option value="Resultados de Laboratorio / RX">Resultados de Laboratorio / RX</option>
+                        <option value="Presupuesto de Hospitalizacion o Cirugia">Presupuesto de Hospitalización o Cirugía</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit-modal">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Accessibility-enhanced modal: trap focus, restore focus on close, close on ESC
+        (function(){
+            const modal = document.getElementById('portalModal');
+            const openBtn = document.getElementById('openPortalBtn');
+            const closeBtn = document.getElementById('modalCloseBtn');
+            let lastFocused = null;
+
+            function focusableElements(container){
+                return Array.from(container.querySelectorAll('a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+                    .filter(el => el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length);
+            }
+
+            window.openPortalModal = function(){
+                lastFocused = document.activeElement;
+                modal.style.display = 'flex';
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                // focus first input
+                const first = modal.querySelector('input, select, textarea, button');
+                if(first) first.focus();
+                document.addEventListener('keydown', handleKeyDown);
+            }
+
+            window.closePortalModal = function(){
+                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+                document.removeEventListener('keydown', handleKeyDown);
+            }
+
+            function handleKeyDown(e){
+                if(e.key === 'Escape'){
+                    e.preventDefault();
+                    closePortalModal();
+                }
+                if(e.key === 'Tab'){
+                    // trap focus
+                    const nodes = focusableElements(modal);
+                    if(nodes.length === 0) { e.preventDefault(); return; }
+                    const first = nodes[0];
+                    const last = nodes[nodes.length - 1];
+                    if(e.shiftKey && document.activeElement === first){
+                        e.preventDefault();
+                        last.focus();
+                    } else if(!e.shiftKey && document.activeElement === last){
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+            }
+
+            // Close modal when clicking overlay outside dialog
+            modal.addEventListener('mousedown', function(e){
+                if(e.target === modal) closePortalModal();
+            });
+
+            // Forms: placeholder for server integration (fetch).
+            window.submitPatientRequest = function(event){
+                event.preventDefault();
+                // Example: send to server via fetch:
+                /*
+                const data = new FormData(event.target);
+                fetch('/api/patient-request', { method:'POST', body: data })
+                  .then(r => r.json()).then(()=>{ ... })
+                */
+                closePortalModal();
+                alert("En breves momentos tu solicitud ha sido enviada a nuestros operadores y los mismos lo estarán contactando para dar respuesta.");
+                event.target.reset();
+            };
+
+            window.submitProveedorRequest = function(event){
+                event.preventDefault();
+                // Here you could validate then send via fetch
+                alert("¡Solicitud de comprobantes IVA/ISLR registrada con éxito! El departamento de administración procesará su requerimiento y le enviará los archivos digitales al correo indicado.");
+                event.target.reset();
+                showMainSite();
+            };
+
+            window.submitCreditoRequest = function(event){
+                event.preventDefault();
+                alert("¡Solicitud de financiamiento bancario registrada con éxito! El departamento de admisiones y créditos médicos se pondrá en contacto con usted para validar la carta aval y los recaudos con la entidad bancaria.");
+                event.target.reset();
+                showMainSite();
+            };
+
+            // Navigation / view switching
+            window.switchView = function(viewId){
+                document.getElementById('main-site-content').style.display = 'none';
+                const views = document.querySelectorAll('.internal-view');
+                views.forEach(v => {
+                    v.style.display = 'none';
+                    v.setAttribute('aria-hidden','true');
+                });
+                const target = document.getElementById(viewId);
+                if(target){
+                    target.style.display = 'block';
+                    target.setAttribute('aria-hidden','false');
+                    target.focus();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            window.showMainSite = function(){
+                const views = document.querySelectorAll('.internal-view');
+                views.forEach(v => { v.style.display = 'none'; v.setAttribute('aria-hidden','true'); });
+                const main = document.getElementById('main-site-content');
+                main.style.display = 'block';
+                main.setAttribute('aria-hidden','false');
+                main.focus();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Close modal if JS disabled fallback not needed (we assume JS)
+            // Initially ensure main site visible
+            document.addEventListener('DOMContentLoaded', function(){
+                showMainSite();
+            });
+
+            // keyboard: activate first marquee for screen readers to announce once (already aria-live polite)
+        })();
+    </script>
+
+    <!-- Pie de Página Institucional -->
+    <footer id="contacto" role="contentinfo">
+        <h4 style="margin-bottom:.5rem; color:#fff;">Clínica Canarias C.A.</h4>
+        <p>3ra Avenida con 2da Transversal, Urbanización Los Palos Grandes, Caracas, Venezuela.</p>
+
+        <div class="footer-contact">
+            <p><strong>Correo Corporativo:</strong> <a href="mailto:contacto@clinicacanarias.com">contacto@clinicacanarias.com</a></p>
+            <p><strong>WhatsApp Atención al Paciente / Citas:</strong> <a href="https://wa.me/584125558899" target="_blank" rel="noopener noreferrer">+58 (412) 555-8899</a></p>
+        </div>
+
+        <div class="footer-links-container">
+            <div class="footer-links-group">
+                <h5>Enlaces Institucionales</h5>
+                <ul>
+                    <li><a href="#" onclick="switchView('vista-nosotros'); return false;">Nuestra Institución</a></li>
+                    <li><a href="#" onclick="switchView('vista-credito-banco'); return false;">Crédito Bancario para Intervención</a></li>
+                    <li><a href="#" onclick="switchView('vista-proveedores'); return false;">Área de Proveedores (IVA e ISLR)</a></li>
+                    <li><a href="#" onclick="switchView('vista-terminos'); return false;">Términos y Condiciones</a></li>
+                    <li><a href="#" onclick="switchView('vista-directorio'); return false;">Directorio Médico PDF</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h5>Portales Institucionales</h5>
+                <ul>
+                    <li><a href="https://chacao.gob.ve/" target="_blank" rel="noopener noreferrer">Alcaldía de Chacao</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <a class="btn-back-top" href="#" onclick="showMainSite(); return false;">⬆ Volver al Inicio</a>
+        </div>
+
+        <p style="margin-top:1.5rem; font-size:.85rem; color:#94a3b8;">&copy; 2026 Clínica Canarias C.A. Todos los derechos reservados.</p>
+    </footer>
+
+    <noscript>
+        <div style="background:#fee; color:#500; padding:1rem; text-align:center;">Este sitio funciona mejor con JavaScript activado. Algunas interacciones (modal, navegación interna) requieren JavaScript.</div>
+    </noscript>
+</body>
+</html>
